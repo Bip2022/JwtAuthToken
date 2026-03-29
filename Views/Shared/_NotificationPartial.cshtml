@@ -1,0 +1,37 @@
+@if (TempData["SuccessMessage"] != null || TempData["ErrorMessage"] != null || TempData["Success"] != null ||
+TempData["Error"] != null)
+{
+  <script src="/lib/jquery/dist/jquery.min.js"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+  <link href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" />
+
+  <script type="text/javascript">
+    @* Success Messages *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+      <text>
+        toastr.success('@TempData["SuccessMessage"]');
+      </text>
+    }
+    @if (TempData["Success"] != null)
+    {
+      <text>
+        toastr.success('@TempData["Success"]');
+      </text>
+    }
+
+    @* Error / Warning Messages *@
+    @if (TempData["ErrorMessage"] != null)
+    {
+      <text>
+        toastr.error('@TempData["ErrorMessage"]');
+      </text>
+    }
+    @if (TempData["Error"] != null)
+    {
+      <text>
+        toastr.error('@TempData["Error"]');
+      </text>
+    }
+  </script>
+}

@@ -1,0 +1,43 @@
+@model LoginViewModel
+@{
+  ViewData["Title"] = "Login";
+}
+<!-- TempData Messages -->
+<partial name="_NotificationPartial" />
+<h2>Login</h2>
+
+
+
+
+
+<form asp-controller="Auth" asp-action="Login" method="post">
+
+  @Html.AntiForgeryToken()
+  <div class="mb-3">
+    <label class="form-label">Username/Email</label>
+    <input name="UsernameOrEmail" class="form-control" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input name="password" type="password" class="form-control" />
+  </div>
+
+  <div class="mb-3 form-check">
+    <input asp-for="RememberMe" class="form-check-input" />
+    <label asp-for="RememberMe" class="form-check-label"></label>
+  </div>
+
+  <button type="submit" class="btn btn-primary">
+    Login
+  </button>
+
+  <a asp-controller="Auth" asp-action="Register" class="btn btn-link">
+    Create new account
+  </a>
+
+  <a asp-controller="Auth" asp-action="ForgotPassword" class="btn btn-link">
+    Forgot password?
+  </a>
+
+</form>

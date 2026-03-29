@@ -1,0 +1,42 @@
+# Build output
+bin/
+obj/
+publish/
+
+# User / IDE files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Databases (if used)
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / frontend (if React included)
+node_modules/
+packages/
+
+# ⚠️ ASP.NET Core sensitive config
+appsettings.Development.json
+appsettings*.json
+
+# ⚠️ Email / secrets (VERY IMPORTANT for your case)
+secrets.json
+emailsettings.json
+mailsettings.json
+*.env
+
+# NuGet
+*.nupkg
